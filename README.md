@@ -32,18 +32,7 @@ python run_eval.py --setting all --out_dir results
 
 Each test set writes its metrics to `results/<name>.json` and per-example outputs to `results/<name>.jsonl`. Use `--setting NQ-google` (or any other test set) to run one.
 
-| Test set | System Acc. | Macro-F1 |
-|---|---|---|
-| NQ-google | 0.796 | 0.731 |
-| NQ-wiki | 0.638 | 0.632 |
-| WebQ | 0.578 | 0.562 |
-| RealtimeQA | 0.802 | 0.734 |
-| RAG-Bench | 0.368 | 0.375 |
-| MedQA | 0.682 | 0.766 |
-| BioASQ | 0.428 | 0.552 |
-| AstroQA | 0.630 | 0.662 |
-
-These are the Sieve and Sage results of the paper (Table 15). On an RTX PRO 6000, the GPU used for the paper, `run_eval.py` reproduces them exactly; other GPUs can differ slightly because of BF16 numerics.
+This reproduces the Sieve and Sage results of the paper (Table 15) exactly on an RTX PRO 6000, the GPU used for the paper; other GPUs can differ slightly because of BF16 numerics.
 
 ## Training
 
@@ -85,14 +74,26 @@ All checkpoints are on the Hugging Face Hub under [`SKIML-ICL`](https://huggingf
 ## Repository
 
 ```text
-run_eval.py          evaluation on the paper's test sets
-train_sieve.py       Sieve training
-train_sage.py        Sage training
-sieve_and_sage/      data, models, metrics and recipes
-tests/               offline tests (python tests/test_offline.py)
-docs/                reproduction notes
-website/             project page
-paper/               paper, poster and LaTeX source
+Sieve-and-Sage/
+├── run_eval.py             # evaluation on the paper's test sets
+├── train_sieve.py          # Sieve training
+├── train_sage.py           # Sage training (LoRA)
+├── sieve_and_sage/
+│   ├── recipes.py          # hyper-parameters and pinned Hub revisions
+│   ├── data.py             # datasets, retrieval states and model inputs
+│   ├── sieve.py            # Sieve inference
+│   ├── sage.py             # Sage inference
+│   └── metrics.py          # metrics of the paper
+├── tests/
+│   └── test_offline.py     # offline tests: python tests/test_offline.py
+├── docs/
+│   └── REPRODUCTION.md     # how the data and checkpoints were produced
+├── website/                # project page
+└── paper/
+    ├── paper.pdf
+    ├── poster.pdf
+    ├── poster.pptx
+    └── source/             # LaTeX source
 ```
 
 [docs/REPRODUCTION.md](docs/REPRODUCTION.md) describes how the data and checkpoints were produced.
