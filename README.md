@@ -155,7 +155,12 @@ sieve_and_sage/
 tests/                   offline tests
 docs/REPRODUCTION.md     how the data and checkpoints were produced, and what was verified
 website/                 source of the project page
+paper/                   paper PDF, poster and LaTeX source
 ```
+
+## Paper and poster
+
+[`paper/`](paper) holds the camera-ready [paper](paper/paper.pdf), the EMNLP 2026 [poster](paper/poster.pdf) ([PowerPoint](paper/poster.pptx)) and the LaTeX source of the paper as submitted to arXiv ([`paper/source/`](paper/source), compiled with `pdflatex` from that folder; the main file is `latex/acl_latex.tex`).
 
 ## License
 
