@@ -2,3 +2,6 @@ __pycache__/
 runs/
 results/
 .venv/
+HANDOVER.md
+CLAUDE.local.md
+.claude/
