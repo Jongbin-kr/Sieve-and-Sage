@@ -72,30 +72,30 @@
       <div class="table-wrap">
       <table data-metric="system_accuracy">
         <caption>System Acc.</caption>
-        <thead><tr><th rowspan="2">Method</th><th colspan="5">General domain</th><th colspan="3">Expert domain</th></tr>
+        <thead><tr><th rowspan="2">Method</th><th colspan="5">General domain</th><th colspan="3">Expert domain</th><th rowspan="2" class="avg">Avg.</th><th rowspan="2" class="lat">Avg. latency (ms)</th></tr>
         <tr><th>NQ-google</th><th>NQ-wiki</th><th>WebQ</th><th>RealtimeQA</th><th>RAG-Bench</th><th>MedQA</th><th>BioASQ</th><th>AstroQA</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Vanilla LLM</th><td>0.102</td><td>0.154</td><td>0.110</td><td>0.225</td><td>0.125</td><td>0.322</td><td>0.333</td><td>0.218</td></tr>
-          <tr><th scope="row">Sage-only</th><td>0.664</td><td><b>0.792</b></td><td><b>0.746</b></td><td>0.535</td><td><b>0.397</b></td><td>0.489</td><td>0.428</td><td>0.550</td></tr>
-          <tr><th scope="row">DTA-RAAT</th><td>0.128</td><td>0.167</td><td>0.153</td><td>0.134</td><td>0.179</td><td>0.041</td><td>0.002</td><td>0.093</td></tr>
-          <tr><th scope="row">DTA-chatQA</th><td>0.230</td><td>0.226</td><td>0.186</td><td>0.262</td><td>0.191</td><td>0.297</td><td><b>0.456</b></td><td>0.208</td></tr>
-          <tr class="ours"><th scope="row">Sieve and Sage</th><td><b>0.796</b></td><td>0.638</td><td>0.578</td><td><b>0.802</b></td><td>0.368</td><td><b>0.682</b></td><td>0.428</td><td><b>0.630</b></td></tr>
+          <tr><th scope="row">Vanilla LLM</th><td>0.102</td><td>0.154</td><td>0.110</td><td>0.225</td><td>0.125</td><td>0.322</td><td>0.333</td><td>0.218</td><td class="avg">0.199</td><td class="lat">192</td></tr>
+          <tr><th scope="row">Sage-only</th><td><u>0.664</u></td><td><b>0.792</b></td><td><b>0.746</b></td><td><u>0.535</u></td><td><b>0.397</b></td><td><u>0.489</u></td><td><u>0.428</u></td><td><u>0.550</u></td><td class="avg"><u>0.575</u></td><td class="lat">442</td></tr>
+          <tr><th scope="row">DTA-RAAT</th><td>0.128</td><td>0.167</td><td>0.153</td><td>0.134</td><td>0.179</td><td>0.041</td><td>0.002</td><td>0.093</td><td class="avg">0.112</td><td class="lat">248</td></tr>
+          <tr><th scope="row">DTA-chatQA</th><td>0.230</td><td>0.226</td><td>0.186</td><td>0.262</td><td>0.191</td><td>0.297</td><td><b>0.456</b></td><td>0.208</td><td class="avg">0.257</td><td class="lat">454</td></tr>
+          <tr class="ours"><th scope="row">Sieve and Sage</th><td><b>0.796</b></td><td><u>0.638</u></td><td><u>0.578</u></td><td><b>0.802</b></td><td><u>0.368</u></td><td><b>0.682</b></td><td><u>0.428</u></td><td><b>0.630</b></td><td class="avg"><b>0.615</b></td><td class="lat">292</td></tr>
         </tbody>
       </table>
       <table data-metric="macro_f1" hidden>
         <caption>Macro-F1</caption>
-        <thead><tr><th rowspan="2">Method</th><th colspan="5">General domain</th><th colspan="3">Expert domain</th></tr>
+        <thead><tr><th rowspan="2">Method</th><th colspan="5">General domain</th><th colspan="3">Expert domain</th><th rowspan="2" class="avg">Avg.</th><th rowspan="2" class="lat">Avg. latency (ms)</th></tr>
         <tr><th>NQ-google</th><th>NQ-wiki</th><th>WebQ</th><th>RealtimeQA</th><th>RAG-Bench</th><th>MedQA</th><th>BioASQ</th><th>AstroQA</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Vanilla LLM</th><td>0.179</td><td>0.241</td><td>0.198</td><td>0.238</td><td>0.197</td><td>0.412</td><td>0.326</td><td>0.347</td></tr>
-          <tr><th scope="row">Sage-only</th><td>0.487</td><td><b>0.730</b></td><td><b>0.667</b></td><td>0.314</td><td><b>0.415</b></td><td>0.548</td><td>0.529</td><td>0.620</td></tr>
-          <tr><th scope="row">DTA-RAAT</th><td>0.123</td><td>0.142</td><td>0.138</td><td>0.103</td><td>0.122</td><td>0.127</td><td>0.073</td><td>0.170</td></tr>
-          <tr><th scope="row">DTA-chatQA</th><td>0.221</td><td>0.267</td><td>0.219</td><td>0.253</td><td>0.215</td><td>0.367</td><td>0.362</td><td>0.296</td></tr>
-          <tr class="ours"><th scope="row">Sieve and Sage</th><td><b>0.731</b></td><td>0.632</td><td>0.562</td><td><b>0.734</b></td><td>0.375</td><td><b>0.766</b></td><td><b>0.552</b></td><td><b>0.662</b></td></tr>
+          <tr><th scope="row">Vanilla LLM</th><td>0.179</td><td>0.241</td><td>0.198</td><td>0.238</td><td>0.197</td><td>0.412</td><td>0.326</td><td>0.347</td><td class="avg">0.267</td><td class="lat">192</td></tr>
+          <tr><th scope="row">Sage-only</th><td><u>0.487</u></td><td><b>0.730</b></td><td><b>0.667</b></td><td><u>0.314</u></td><td><b>0.415</b></td><td><u>0.548</u></td><td><u>0.529</u></td><td><u>0.620</u></td><td class="avg"><u>0.539</u></td><td class="lat">442</td></tr>
+          <tr><th scope="row">DTA-RAAT</th><td>0.123</td><td>0.142</td><td>0.138</td><td>0.103</td><td>0.122</td><td>0.127</td><td>0.073</td><td>0.170</td><td class="avg">0.125</td><td class="lat">248</td></tr>
+          <tr><th scope="row">DTA-chatQA</th><td>0.221</td><td>0.267</td><td>0.219</td><td>0.253</td><td>0.215</td><td>0.367</td><td>0.362</td><td>0.296</td><td class="avg">0.275</td><td class="lat">454</td></tr>
+          <tr class="ours"><th scope="row">Sieve and Sage</th><td><b>0.731</b></td><td><u>0.632</u></td><td><u>0.562</u></td><td><b>0.734</b></td><td><u>0.375</u></td><td><b>0.766</b></td><td><b>0.552</b></td><td><b>0.662</b></td><td class="avg"><b>0.627</b></td><td class="lat">292</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="note">Best value per dataset in bold. Full results, including coverage, selective accuracy and latency, are in Table 15 of the paper.</p>
+      <p class="note">Best value in bold, second best underlined. Avg. is the mean over the eight datasets, and Avg. latency the mean inference time per example. Values from Table 15 of the paper, which also reports coverage and selective accuracy.</p>
     </section>
 
     <section>

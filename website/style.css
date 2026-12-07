@@ -77,6 +77,10 @@ thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
 tbody th { text-align: left; font-weight: 500; }
 tr.ours { background: #eef7f0; }
 tr.ours th { color: var(--sage); font-weight: 700; }
+u { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+th.avg, td.avg { border-left: 1px solid var(--line); }
+th.lat, td.lat { border-left: 1px solid var(--line); color: var(--muted); }
+tr.ours td.lat { color: var(--sage); font-weight: 700; }
 table.small { margin: 6px 0 10px; }
 .note { color: var(--muted); font-size: 14px; }
 
