@@ -10,29 +10,27 @@ on:
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: website
-
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: website/package-lock.json
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - name: Check that local links resolve
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+          html = open("website/index.html").read()
+          links = re.findall(r'(?:src|href)="([^"#:]+)"', html)
+          missing = [l for l in links if not os.path.exists(os.path.join("website", l))]
+          ids = set(re.findall(r'id="([^"]+)"', html))
+          missing += [a for a in re.findall(r'href="#([^"]+)"', html) if a not in ids]
+          print(f"{len(links)} local links checked")
+          sys.exit(f"missing: {missing}" if missing else 0)
+          EOF
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
-          path: website/dist
+          path: website
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

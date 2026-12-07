@@ -1,18 +1,157 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f6f1" />
-    <meta name="description" content="Sieve and Sage: Efficient Distraction Filtering for Reliable RALM Abstention. Explore a two-stage approach to grounded answers and informed abstention." />
-    <meta property="og:title" content="Sieve and Sage" />
-    <meta property="og:description" content="Filter distracting evidence. Answer when grounded. Abstain when needed." />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <title>Sieve and Sage — Reliable RALM Abstention</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sieve and Sage: Efficient Distraction Filtering for Reliable RALM Abstention</title>
+  <meta name="description" content="Sieve and Sage (Findings of EMNLP 2026): a lightweight Sieve filters distracted retrievals before an LLM Sage answers or abstains.">
+  <meta property="og:title" content="Sieve and Sage">
+  <meta property="og:description" content="Efficient Distraction Filtering for Reliable RALM Abstention. Findings of EMNLP 2026.">
+  <meta property="og:image" content="static/teaser.png">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="venue">Findings of EMNLP 2026</p>
+    <h1><span class="sieve">Sieve</span> and <span class="sage">Sage</span></h1>
+    <p class="subtitle">Efficient Distraction Filtering for Reliable RALM Abstention</p>
+    <p class="authors">Jongbin Won &nbsp;·&nbsp; Sung Geun An &nbsp;·&nbsp; Jay-Yoon Lee</p>
+    <p class="affiliation">Graduate School of Data Science, Seoul National University</p>
+    <nav class="links">
+      <a class="button" href="https://arxiv.org/abs/2609.35794">Paper</a>
+      <a class="button" href="https://github.com/Jongbin-kr/Sieve-and-Sage">Code</a>
+      <a class="button" href="static/poster.pdf">Poster</a>
+      <a class="button" href="#bibtex">BibTeX</a>
+    </nav>
+  </header>
+
+  <main>
+    <figure class="wide">
+      <a href="static/teaser.png"><img src="static/teaser.png" alt="Vanilla, robust and abstainable RALMs compared with the Sieve and Sage framework, which abstains with a state-aware signal."></a>
+      <figcaption><b>Sieve and Sage compared with LLM-centric approaches.</b> A lightweight Sieve filters distracting evidence before the LLM is called, and a generative Sage answers or abstains when evidence is missing. Unlike a state-agnostic abstention signal, the framework identifies the underlying retrieval state, enabling state-aware follow-up strategies.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Abstract</h2>
+      <p>Just as Socrates recognized the limits of his own knowledge, Retrieval-Augmented Language Models (RALMs) should learn to <em>abstain</em> when the retrieved evidence cannot support a reliable response. Existing approaches largely rely on monolithic LLMs to handle heterogeneous retrieval failures in a single step, resulting in limited abstention performance and high computational costs. We instead decompose retrieval failures into two distinct states: (i) the <em>unanswerable state</em>, where the required evidence is absent, and (ii) the <em>distracted state</em>, where relevant evidence is mixed with conflicting, negated, or adversarial information. Based on this decomposition, we introduce a lightweight module (<b>Sieve</b>) that screens retrieved document sets for distracting evidence before invoking a costly LLM (<b>Sage</b>) for grounded generation and abstention. Evaluated across both general and high-stakes expert domains, our Sieve and Sage framework preemptively detects distracting noise, improving system accuracy by up to 69.4%p and Macro-F1 by 55.2%p compared to one-stage baselines. Furthermore, it achieves up to a 1.99× speedup, establishing a highly efficient and reliable abstention pipeline for RALM with abstention.</p>
+    </section>
+
+    <section>
+      <h2>Three retrieval states</h2>
+      <p>Each retrieved document is labelled by whether it contains the answer and whether it supports it. The set of retrieved documents then falls into one of three states, each calling for a different response.</p>
+      <figure>
+        <a href="static/retrieval-states.png"><img src="static/retrieval-states.png" alt="Document-level evidence (unanswerable, answerable, distracting documents) determines the retrieval state of the set: answerable, unanswerable or distracted."></a>
+      </figure>
+      <div class="states">
+        <div class="state answerable"><h3>Answerable</h3><p>At least one document supports the answer and none distracts. The system should answer.</p></div>
+        <div class="state unanswerable"><h3>Unanswerable</h3><p>No document supports the answer. The system should abstain for lack of evidence.</p></div>
+        <div class="state distracted"><h3>Distracted</h3><p>Supporting evidence is mixed with conflicting, negated or adversarial documents. The system should detect the distraction and abstain.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Two stages, two jobs</h2>
+      <div class="stages">
+        <div class="stage"><h3 class="sieve">Sieve</h3><p>A Longformer classifier reads the question with the retrieved documents and flags distracted sets. These are rejected right away, without calling the LLM.</p></div>
+        <div class="stage"><h3 class="sage">Sage</h3><p>An LLM fine-tuned with LoRA receives the remaining sets. It generates a grounded answer, or abstains when the evidence is insufficient.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <p>On five general-domain and three expert-domain QA benchmarks, Sieve and Sage improves system accuracy by up to 69.4%p and Macro-F1 by up to 55.2%p over one-stage baselines, while running up to 1.99× faster.</p>
+      <figure>
+        <a href="static/accuracy-efficiency.png"><img src="static/accuracy-efficiency.png" alt="Pareto plots of log inference time per sample against system accuracy and Macro-F1 for five methods on eight datasets."></a>
+        <figcaption><b>Inference time versus System Accuracy and Macro-F1.</b> Sieve and Sage (★) is up to 2× faster than LLM-centric approaches with comparable performance, and achieves the highest F1 on the expert-domain datasets.</figcaption>
+      </figure>
+      <div class="metric-toggle" role="group" aria-label="Metric">
+        <button type="button" aria-pressed="true" data-show="system_accuracy">System Acc.</button>
+        <button type="button" aria-pressed="false" data-show="macro_f1">Macro-F1</button>
+      </div>
+      <div class="table-wrap">
+      <table data-metric="system_accuracy">
+        <caption>System Acc.</caption>
+        <thead><tr><th rowspan="2">Method</th><th colspan="5">General domain</th><th colspan="3">Expert domain</th></tr>
+        <tr><th>NQ-google</th><th>NQ-wiki</th><th>WebQ</th><th>RealtimeQA</th><th>RAG-Bench</th><th>MedQA</th><th>BioASQ</th><th>AstroQA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vanilla LLM</th><td>0.102</td><td>0.154</td><td>0.110</td><td>0.225</td><td>0.125</td><td>0.322</td><td>0.333</td><td>0.218</td></tr>
+          <tr><th scope="row">Sage-only</th><td>0.664</td><td><b>0.792</b></td><td><b>0.746</b></td><td>0.535</td><td><b>0.397</b></td><td>0.489</td><td>0.428</td><td>0.550</td></tr>
+          <tr><th scope="row">DTA-RAAT</th><td>0.128</td><td>0.167</td><td>0.153</td><td>0.134</td><td>0.179</td><td>0.041</td><td>0.002</td><td>0.093</td></tr>
+          <tr><th scope="row">DTA-chatQA</th><td>0.230</td><td>0.226</td><td>0.186</td><td>0.262</td><td>0.191</td><td>0.297</td><td><b>0.456</b></td><td>0.208</td></tr>
+          <tr class="ours"><th scope="row">Sieve and Sage</th><td><b>0.796</b></td><td>0.638</td><td>0.578</td><td><b>0.802</b></td><td>0.368</td><td><b>0.682</b></td><td>0.428</td><td><b>0.630</b></td></tr>
+        </tbody>
+      </table>
+      <table data-metric="macro_f1" hidden>
+        <caption>Macro-F1</caption>
+        <thead><tr><th rowspan="2">Method</th><th colspan="5">General domain</th><th colspan="3">Expert domain</th></tr>
+        <tr><th>NQ-google</th><th>NQ-wiki</th><th>WebQ</th><th>RealtimeQA</th><th>RAG-Bench</th><th>MedQA</th><th>BioASQ</th><th>AstroQA</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vanilla LLM</th><td>0.179</td><td>0.241</td><td>0.198</td><td>0.238</td><td>0.197</td><td>0.412</td><td>0.326</td><td>0.347</td></tr>
+          <tr><th scope="row">Sage-only</th><td>0.487</td><td><b>0.730</b></td><td><b>0.667</b></td><td>0.314</td><td><b>0.415</b></td><td>0.548</td><td>0.529</td><td>0.620</td></tr>
+          <tr><th scope="row">DTA-RAAT</th><td>0.123</td><td>0.142</td><td>0.138</td><td>0.103</td><td>0.122</td><td>0.127</td><td>0.073</td><td>0.170</td></tr>
+          <tr><th scope="row">DTA-chatQA</th><td>0.221</td><td>0.267</td><td>0.219</td><td>0.253</td><td>0.215</td><td>0.367</td><td>0.362</td><td>0.296</td></tr>
+          <tr class="ours"><th scope="row">Sieve and Sage</th><td><b>0.731</b></td><td>0.632</td><td>0.562</td><td><b>0.734</b></td><td>0.375</td><td><b>0.766</b></td><td><b>0.552</b></td><td><b>0.662</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Best value per dataset in bold. Full results, including coverage, selective accuracy and latency, are in Table 15 of the paper.</p>
+    </section>
+
+    <section>
+      <h2>Analysis</h2>
+      <div class="two-col">
+        <figure>
+          <a href="static/tsne.png"><img src="static/tsne.png" alt="t-SNE of Sieve embeddings: binary training separates distracted sets clearly, three-way training mixes them."></a>
+          <figcaption><b>Why a binary Sieve.</b> Training the Sieve to separate answerable from conflicting sets (left) separates all three kinds of distraction, including unseen negated and adversarial documents, more clearly than three-way training (right).</figcaption>
+        </figure>
+        <div>
+          <h3>State-aware recovery</h3>
+          <p>Because the Sieve tells <em>why</em> the system abstained, a distracted set can be repaired instead of discarded. Filtering the distraction raises the accuracy on the flagged examples from 0.247 to 0.867 on NQ-google and from 0.380 to 0.943 on RealtimeQA.</p>
+          <table class="small">
+            <thead><tr><th>Strategy</th><th>NQ-google</th><th>RealtimeQA</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No recovery</th><td>0.247</td><td>0.380</td></tr>
+              <tr><th scope="row">+ Distraction filtering</th><td><b>0.867</b></td><td><b>0.943</b></td></tr>
+              <tr><th scope="row">+ Agent-in-the-loop</th><td>0.716</td><td>0.774</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Accuracy on the 113 NQ-google and 71 RealtimeQA examples that the Sieve identified as distracted.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <div class="bibtex">
+        <button type="button" class="copy" data-target="bib">Copy</button>
+<pre id="bib">@misc{won2026sieve,
+  title = {Sieve and Sage: Efficient Distraction Filtering for Reliable RALM Abstention},
+  author = {Jongbin Won and Sung Geun An and Jay-Yoon Lee},
+  year = {2026},
+  eprint = {2609.35794},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2609.35794}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/Jongbin-kr/Sieve-and-Sage">Code, models and data</a> · MIT License
+  </footer>
+
+  <script>
+    document.querySelectorAll('.metric-toggle button').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('.metric-toggle button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll('table[data-metric]').forEach(t => { t.hidden = t.dataset.metric !== button.dataset.show; });
+    }));
+    document.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById(button.dataset.target).textContent); button.textContent = 'Copied'; }
+      catch { button.textContent = 'Select and copy'; }
+      setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+    }));
+  </script>
+</body>
 </html>

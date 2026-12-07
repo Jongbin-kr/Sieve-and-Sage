@@ -1,0 +1,100 @@
+:root {
+  --ink: #1d2433;
+  --muted: #5b6577;
+  --line: #e3e7ee;
+  --soft: #f5f7fa;
+  --sieve: #17306b;
+  --sage: #1f7a3a;
+  --distract: #c8352e;
+  --answer: #1f6fd1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+main, .hero, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.hero { text-align: center; padding-top: 72px; padding-bottom: 40px; }
+.venue { margin: 0; color: var(--sage); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 14px; }
+h1 { margin: 10px 0 4px; font-size: clamp(42px, 8vw, 68px); line-height: 1.1; letter-spacing: -.02em; }
+h1 .sieve, .sieve { color: var(--sieve); }
+h1 .sage, .sage { color: var(--sage); }
+.subtitle { margin: 0 0 22px; font-size: clamp(19px, 3vw, 25px); color: var(--ink); }
+.authors { margin: 0; font-size: 18px; }
+.affiliation { margin: 2px 0 26px; color: var(--muted); font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.button {
+  display: inline-block; padding: 9px 20px; border-radius: 999px;
+  background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+}
+.button:hover, .button:focus-visible { background: var(--sieve); }
+
+/* Content */
+section { padding: 36px 0; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 14px; font-size: 28px; letter-spacing: -.01em; }
+h3 { margin: 0 0 6px; font-size: 19px; }
+p { margin: 0 0 14px; }
+a { color: var(--sieve); }
+
+figure { margin: 18px 0 26px; }
+figure.wide { margin: 0 0 40px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+.states, .stages { display: grid; gap: 16px; }
+.states { grid-template-columns: repeat(3, 1fr); }
+.stages { grid-template-columns: repeat(2, 1fr); }
+.state, .stage { padding: 16px 18px; background: var(--soft); border-radius: 10px; border-top: 4px solid var(--line); }
+.state p, .stage p { margin: 0; font-size: 15.5px; color: var(--muted); }
+.state.answerable { border-top-color: var(--answer); }
+.state.unanswerable { border-top-color: var(--ink); }
+.state.distracted { border-top-color: var(--distract); }
+.stage:first-child { border-top-color: var(--sieve); }
+.stage:last-child { border-top-color: var(--sage); }
+
+.two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start; }
+.two-col figure { margin-top: 0; }
+
+/* Tables */
+.metric-toggle { display: flex; gap: 6px; margin: 8px 0 10px; }
+.metric-toggle button {
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+.metric-toggle button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+caption { display: none; }
+th, td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+tbody th { text-align: left; font-weight: 500; }
+tr.ours { background: #eef7f0; }
+tr.ours th { color: var(--sage); font-weight: 700; }
+table.small { margin: 6px 0 10px; }
+.note { color: var(--muted); font-size: 14px; }
+
+/* BibTeX */
+.bibtex { position: relative; }
+pre {
+  margin: 0; padding: 18px 20px; overflow-x: auto;
+  background: var(--soft); border-radius: 10px; font-size: 14px; line-height: 1.5;
+}
+.copy {
+  position: absolute; top: 10px; right: 10px; padding: 4px 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; font-size: 13px; cursor: pointer;
+}
+
+footer { padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 48px; }
+  .states, .stages, .two-col { grid-template-columns: 1fr; }
+}
