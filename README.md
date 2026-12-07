@@ -1,7 +1,7 @@
 # Sieve and Sage
 
 Official code for **Sieve and Sage: Efficient Distraction Filtering for Reliable RALM Abstention** (Findings of EMNLP 2026).
-[Paper](https://arxiv.org/abs/2609.35794)
+[Paper](https://arxiv.org/abs/2609.35794) · [Project page](https://jongbin-kr.github.io/Sieve-and-Sage/)
 
 Jongbin Won, Sung Geun An, Jay-Yoon Lee. Graduate School of Data Science, Seoul National University.
 
@@ -154,6 +154,7 @@ sieve_and_sage/
   metrics.py             metrics of the paper
 tests/                   offline tests
 docs/REPRODUCTION.md     how the data and checkpoints were produced, and what was verified
+website/                 source of the project page
 ```
 
 ## License
