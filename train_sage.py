@@ -95,7 +95,7 @@ def train(args: argparse.Namespace) -> str:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train a Sage (LoRA SFT) with a paper recipe")
     parser.add_argument("--recipe", type=str, required=True, choices=list(SAGE_RECIPES))
-    parser.add_argument("--output_dir", type=str, required=True)
+    parser.add_argument("--output_dir", type=str, default="runs")
     parser.add_argument("--stop_at_step", type=int, default=None, help="e.g. 660 for nq_llama, 495 for nq_med42 (paper checkpoints)")
     parser.add_argument("--seed", type=int, default=None, help="Default: 42. Also seeds the data sampling/shuffle.")
     parser.add_argument("--dry_run", action="store_true", help="32 examples, 2 optimizer steps")
